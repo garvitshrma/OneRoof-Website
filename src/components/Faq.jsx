@@ -2,10 +2,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 
 const QUESTIONS = [
-  { q: 'What is OneRoof?', a: 'A desktop app with an infinite canvas. Each service you use, like your code folder, GitHub and Vercel, is a block. Connect the blocks and OneRoof does the real work: creating repos, pushing code and deploying.' },
-  { q: 'Do I need to know git or the terminal?', a: 'No. OneRoof sets up git, writes a safe .gitignore and pushes for you. You never type a command.' },
-  { q: 'Where do my passwords and keys go?', a: "You sign in on GitHub's and Vercel's own pages. OneRoof keeps the resulting tokens encrypted on your computer and never sends them anywhere else." },
-  { q: 'Does it work with code an AI wrote?', a: "That's exactly who it's for. OneRoof doesn't care which tool made your project. If it's a folder, it can go live." },
+  { q: 'What is oneroof?', a: 'A desktop app with an infinite canvas. Each service you use, like your code folder, GitHub and Vercel, is a block. Connect the blocks and oneroof does the real work: creating repos, pushing code and deploying.' },
+  { q: 'Do I need to know git or the terminal?', a: 'No. oneroof sets up git, writes a safe .gitignore and pushes for you. You never type a command.' },
+  { q: 'Where do my passwords and keys go?', a: "You sign in on GitHub's and Vercel's own pages. oneroof keeps the resulting tokens encrypted on your computer and never sends them anywhere else." },
+  { q: 'Does it work with code an AI wrote?', a: "That's exactly who it's for. oneroof doesn't care which tool made your project. If it's a folder, it can go live." },
   { q: 'What does it cost?', a: 'Nothing during early access. You use your own free GitHub and Vercel accounts.' },
   { q: "What's coming next?", a: 'Environment variables, Supabase, Google sign-in, more blocks, and an AI assistant that wires the canvas for you.' }
 ]

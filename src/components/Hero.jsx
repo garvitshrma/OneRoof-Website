@@ -36,7 +36,7 @@ export default function Hero() {
           Everything after the code, under one roof.
         </h1>
         <p className="hero-sub">
-          OneRoof is a canvas where your code, GitHub and Vercel are blocks. Drag a line, click once,
+          oneroof is a canvas where your code, GitHub and Vercel are blocks. Drag a line, click once,
           and your app is live. No terminals, no dashboards.
         </p>
         <div className="hero-actions">

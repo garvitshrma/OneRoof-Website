@@ -1,4 +1,4 @@
-// Hand-drawn style line doodles, drawn for OneRoof. They use currentColor.
+// Hand-drawn style line doodles, drawn for oneroof. They use currentColor.
 const base = {
   fill: 'none',
   stroke: 'currentColor',

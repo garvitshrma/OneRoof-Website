@@ -15,7 +15,7 @@ export default function Cta() {
         <h2>Put your app under one roof.</h2>
         <p>Free during early access. Windows 10 and 11, with macOS and Linux on the way.</p>
         <p className="cta-fine">
-          OneRoof isn't code-signed yet, so Windows may show a warning. Click <b>More info</b>, then{' '}
+          oneroof isn't code-signed yet, so Windows may show a warning. Click <b>More info</b>, then{' '}
           <b>Run anyway</b>.
         </p>
         <a className="btn btn-black btn-lg" href={DOWNLOAD_URL}>

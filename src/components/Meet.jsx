@@ -59,7 +59,7 @@ export default function Meet() {
       <div className="meet-body">
         <p>
           Cursor, Claude or Lovable wrote your app in an afternoon. Then came the repo, the keys, the
-          deploy settings and the logs nobody explains. OneRoof turns all of that into blocks on a
+          deploy settings and the logs nobody explains. oneroof turns all of that into blocks on a
           canvas, so going live takes a minute instead of a weekend.
         </p>
         <motion.div

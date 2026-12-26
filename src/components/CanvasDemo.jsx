@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-// A miniature of the real OneRoof app. `step` comes from the scroll position:
+// A miniature of the real oneroof app. `step` comes from the scroll position:
 // 0 pick folder, 1 push to GitHub, 2 deploy to Vercel, 3 every push auto-deploys.
 const STAGE_W = 760
 const STAGE_H = 430
@@ -92,7 +92,7 @@ export default function CanvasDemo({ step }) {
           <i />
           <i />
           <i />
-          <b>OneRoof</b>
+          <b>oneroof</b>
         </div>
         <div className="demo-stage" style={{ height: STAGE_H }}>
           <svg className="demo-wires" width={STAGE_W} height={STAGE_H}>

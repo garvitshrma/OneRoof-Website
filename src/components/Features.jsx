@@ -4,10 +4,10 @@ import { TerminalDoodle, KeyDoodle, CloudDoodle, EyeDoodle, RetryDoodle, HouseDo
 const FEATURES = [
   { Icon: TerminalDoodle, title: 'No terminal, ever', text: 'git init, commits, remotes and pushes happen behind one button.' },
   { Icon: KeyDoodle, title: 'Secrets stay secret', text: '.env files never reach GitHub, and your tokens are stored encrypted on your computer.' },
-  { Icon: CloudDoodle, title: 'Sign in once', text: "GitHub and Vercel sign-ins happen on their own pages, inside OneRoof's window." },
+  { Icon: CloudDoodle, title: 'Sign in once', text: "GitHub and Vercel sign-ins happen on their own pages, inside oneroof's window." },
   { Icon: EyeDoodle, title: 'See every build', text: 'Live status on the canvas, and the log lines that matter when something breaks.' },
   { Icon: RetryDoodle, title: 'Safe to click again', text: 'A failed push or deploy can simply be retried. Nothing gets duplicated or overwritten.' },
-  { Icon: HouseDoodle, title: 'Your machine, your accounts', text: 'OneRoof runs locally and uses your own free GitHub and Vercel accounts. No middleman.' }
+  { Icon: HouseDoodle, title: 'Your machine, your accounts', text: 'oneroof runs locally and uses your own free GitHub and Vercel accounts. No middleman.' }
 ]
 
 export default function Features() {

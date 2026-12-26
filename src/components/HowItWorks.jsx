@@ -3,10 +3,10 @@ import { useRef, useState } from 'react'
 import CanvasDemo from './CanvasDemo.jsx'
 
 const STEPS = [
-  { title: 'Pick your folder', text: 'Any project, whatever wrote it. OneRoof checks whether it is tracked and notices if it moves.' },
-  { title: 'Push to GitHub', text: 'Sign in once. OneRoof creates the repo, keeps your .env out of it and pushes your code.' },
+  { title: 'Pick your folder', text: 'Any project, whatever wrote it. oneroof checks whether it is tracked and notices if it moves.' },
+  { title: 'Push to GitHub', text: 'Sign in once. oneroof creates the repo, keeps your .env out of it and pushes your code.' },
   { title: 'Go live on Vercel', text: 'One click to deploy. You watch the build on the canvas, and see the error right there if one breaks.' },
-  { title: 'Then just keep pushing', text: 'Every push after that goes live by itself, and OneRoof double-checks that it actually did.' }
+  { title: 'Then just keep pushing', text: 'Every push after that goes live by itself, and oneroof double-checks that it actually did.' }
 ]
 
 export default function HowItWorks() {
