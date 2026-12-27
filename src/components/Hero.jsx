@@ -37,7 +37,7 @@ export default function Hero() {
           </span>
         </motion.div>
         <a className="hero-new" href={RELEASES_URL}>
-          New in 1.1: backends on Render, synced keys, and an AI that asks first
+          New in 1.2: one-click setup, a quick tab on any screen, and rollback
         </a>
         <h1>
           Everything after the code, under one roof.

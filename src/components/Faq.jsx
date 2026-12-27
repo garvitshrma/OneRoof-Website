@@ -8,7 +8,7 @@ const QUESTIONS = [
   { q: 'Will the AI change things without asking?', a: 'Only if you let it. By default it shows its plan as see-through blocks and waits for your approval. You choose how much it can do on its own: Plan only, Ask first, Auto canvas or Full auto. Deleting keys or making a repo public always asks.' },
   { q: 'Does it work with code an AI wrote?', a: "That's exactly who it's for. oneroof doesn't care which tool made your project. If it's a folder, it can go live." },
   { q: 'What does it cost?', a: "Nothing during early access. You use your own free GitHub, Vercel and Render accounts, and the AI runs on your own key. Groq, for example, has a free tier." },
-  { q: "What's coming next?", a: 'Supabase, Google sign-in, custom domains, deploy history with rollback, and versions for macOS and Linux.' }
+  { q: "What's coming next?", a: 'Supabase, Google sign-in, custom domains, and versions for macOS and Linux.' }
 ]
 
 export default function Faq() {

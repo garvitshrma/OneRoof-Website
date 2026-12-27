@@ -5,8 +5,7 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 const RELEASES = [
   {
     version: '1.2',
-    when: 'Coming next',
-    upcoming: true,
+    when: 'December 2026',
     headline: 'Calmer, quicker, and always one shortcut away',
     groups: [
       {
@@ -17,7 +16,9 @@ const RELEASES = [
           'Project frames show each project’s name, whether it’s online, and its own Put it online button.',
           'Put it online: one checklist that saves, deploys, sends keys and connects the website to the backend, skipping whatever is already done.',
           'The quick tab: Ctrl+Shift+O or a pill at the top of the screen. Save and update any project, see live status and errors, ask the AI, roll back, or add a key without opening oneroof.',
-          'Roll back the website or backend to the previous working version.'
+          'Roll back the website or backend to the previous working version.',
+          'A light theme, alongside dark, or matching Windows.',
+          'Already online? oneroof finds your existing Vercel project and Render service for the repo and keeps using them, at the same address.'
         ]
       },
       {
@@ -26,7 +27,9 @@ const RELEASES = [
           'A new dark look, with no window title bar.',
           'oneroof keeps running in the system tray when you close its window.',
           'The canvas follows along: it moves to each block as it’s created or working.',
-          'Desktop and mobile apps are recognised and kept on GitHub only, instead of being sent to a web host.'
+          'Desktop and mobile apps are recognised and kept on GitHub only, instead of being sent to a web host.',
+          'oneroof’s own confirm dialogs and its own icon everywhere: taskbar, tray and installer.',
+          'A proper setup wizard, sharp on high-DPI screens, featuring a watercolour cottage by the artist Jennifer.'
         ]
       }
     ]
@@ -97,7 +100,7 @@ export default function ChangelogPage() {
                     </ul>
                   </div>
                 ))}
-                {!r.upcoming && r.version === '1.1' && (
+                {!r.upcoming && r.version === '1.2' && (
                   <a className="btn btn-primary log-download" href={DOWNLOAD_URL}>
                     Download the latest
                   </a>
