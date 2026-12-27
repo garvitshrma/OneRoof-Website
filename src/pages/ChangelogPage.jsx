@@ -4,6 +4,17 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 
 const RELEASES = [
   {
+    version: '1.2.1',
+    when: 'December 2026',
+    headline: 'A quick fix',
+    groups: [
+      {
+        title: 'Fixed',
+        items: ['Putting a website online with Vercel failed in the installed app. It works again.']
+      }
+    ]
+  },
+  {
     version: '1.2',
     when: 'December 2026',
     headline: 'Calmer, quicker, and always one shortcut away',
@@ -100,7 +111,7 @@ export default function ChangelogPage() {
                     </ul>
                   </div>
                 ))}
-                {!r.upcoming && r.version === '1.2' && (
+                {!r.upcoming && r.version === '1.2.1' && (
                   <a className="btn btn-primary log-download" href={DOWNLOAD_URL}>
                     Download the latest
                   </a>
