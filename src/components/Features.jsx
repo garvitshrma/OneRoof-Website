@@ -1,13 +1,13 @@
 import { motion } from 'motion/react'
-import { TerminalDoodle, KeyDoodle, CloudDoodle, EyeDoodle, RetryDoodle, HouseDoodle } from './Doodles.jsx'
+import { TerminalDoodle, KeyDoodle, CloudDoodle, EyeDoodle, RetryDoodle, RocketDoodle } from './Doodles.jsx'
 
 const FEATURES = [
-  { Icon: TerminalDoodle, title: 'No terminal, ever', text: 'git init, commits, remotes and pushes happen behind one button.' },
-  { Icon: KeyDoodle, title: 'Secrets stay secret', text: '.env files never reach GitHub, and your tokens are stored encrypted on your computer.' },
-  { Icon: CloudDoodle, title: 'Sign in once', text: "GitHub and Vercel sign-ins happen on their own pages, inside oneroof's window." },
-  { Icon: EyeDoodle, title: 'See every build', text: 'Live status on the canvas, and the log lines that matter when something breaks.' },
-  { Icon: RetryDoodle, title: 'Safe to click again', text: 'A failed push or deploy can simply be retried. Nothing gets duplicated or overwritten.' },
-  { Icon: HouseDoodle, title: 'Your machine, your accounts', text: 'oneroof runs locally and uses your own free GitHub and Vercel accounts. No middleman.' }
+  { Icon: TerminalDoodle, title: 'No terminal, ever', text: 'git init, commits, remotes and pushes happen behind one button. Write a commit message if you like.' },
+  { Icon: KeyDoodle, title: 'Keys where they belong', text: "See every key in your .env and send it to Vercel or Render in one click. oneroof warns you before a secret ends up public." },
+  { Icon: CloudDoodle, title: 'Frontend meets backend', text: "Run your backend on Render's free plan, then draw a line to your site. oneroof wires them together, no CORS headaches." },
+  { Icon: RocketDoodle, title: 'An AI that asks first', text: 'Say what you want. It draws the plan on the canvas as see-through blocks, and nothing runs until you approve.' },
+  { Icon: EyeDoodle, title: 'See every build', text: 'Live status for Vercel and Render on the canvas, and the log lines that matter when something breaks.' },
+  { Icon: RetryDoodle, title: 'Undo anything', text: 'Every change on the canvas, even a whole AI plan, is one Ctrl+Z away. Failed pushes and deploys can simply be retried.' }
 ]
 
 export default function Features() {

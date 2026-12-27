@@ -5,8 +5,10 @@ import CanvasDemo from './CanvasDemo.jsx'
 const STEPS = [
   { title: 'Pick your folder', text: 'Any project, whatever wrote it. oneroof checks whether it is tracked and notices if it moves.' },
   { title: 'Push to GitHub', text: 'Sign in once. oneroof creates the repo, keeps your .env out of it and pushes your code.' },
-  { title: 'Go live on Vercel', text: 'One click to deploy. You watch the build on the canvas, and see the error right there if one breaks.' },
-  { title: 'Then just keep pushing', text: 'Every push after that goes live by itself, and oneroof double-checks that it actually did.' }
+  { title: 'Go live on Vercel', text: 'One click to deploy your site. You watch the build on the canvas, and see the error right there if one breaks.' },
+  { title: 'Add a backend on Render', text: "Draw a line from GitHub to Render. oneroof sets up your backend on Render's free plan; you approve it once." },
+  { title: 'Keep your keys in sync', text: 'The Secrets block reads your .env and sends the keys to Render or Vercel in one click.' },
+  { title: 'Wire them together', text: 'Draw a line from Render to Vercel and your site knows where its backend is. Every push after that goes live by itself.' }
 ]
 
 export default function HowItWorks() {
@@ -19,7 +21,7 @@ export default function HowItWorks() {
   })
 
   return (
-    <section className="how" id="how" ref={ref} style={{ height: `${STEPS.length * 85 + 40}vh` }}>
+    <section className="how" id="how" ref={ref} style={{ height: `${STEPS.length * 70 + 40}vh` }}>
       <div className="how-sticky">
         <div className="how-text">
           <p className="eyebrow">how it works</p>

@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
 import Rooftops from './Rooftops.jsx'
 import { HouseDoodle } from './Doodles.jsx'
-import { DOWNLOAD_URL } from '../links.js'
+import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 
 export default function Hero() {
   const ref = useRef(null)
@@ -32,12 +32,15 @@ export default function Hero() {
         >
           <HouseDoodle size={68} />
         </motion.div>
+        <a className="hero-new" href={RELEASES_URL}>
+          New in 1.1: backends on Render, synced keys, and an AI that asks first
+        </a>
         <h1>
           Everything after the code, under one roof.
         </h1>
         <p className="hero-sub">
-          oneroof is a canvas where your code, GitHub and Vercel are blocks. Drag a line, click once,
-          and your app is live. No terminals, no dashboards.
+          oneroof is a canvas where your code, GitHub, Vercel and Render are blocks. Drag a line,
+          click once, and your app is live, frontend and backend. No terminals, no dashboards.
         </p>
         <div className="hero-actions">
           <a className="btn btn-outline" href="#how">
@@ -52,7 +55,8 @@ export default function Hero() {
           </a>
         </div>
         <p className="hero-note">
-          Free during early access. It runs on your machine, with your own GitHub and Vercel accounts.
+          Free during early access. It runs on your machine, with your own GitHub, Vercel and Render
+          accounts.
         </p>
       </motion.div>
 

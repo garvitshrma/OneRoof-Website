@@ -14,6 +14,8 @@
   --code: #e0a458;
   --github: #a393eb;
   --vercel: #5cc8d6;
+  --render: #c9d46a;
+  --secrets: #e98aa8;
   --ok: #4cc38a;
 
   --serif: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; /* display */
@@ -363,3 +365,35 @@ a:focus-visible, button:focus-visible { outline: 3px solid #5b8cff; outline-offs
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* "New in 1.1" link above the hero headline */
+.hero-new {
+  display: inline-block;
+  margin: 0 auto 16px;
+  padding: 6px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.hero-new:hover { background: var(--ink); color: #fff; }
+.hero-new:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 520px) { .hero-new { font-size: 12.5px; } }
+
+/* Demo: Render and Secrets blocks, keys, the /api link */
+.demo-key {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 11.5px/1.3 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  color: var(--text-muted);
+}
+.demo-key::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #5d6a80; transition: background 0.4s; }
+.demo-key.is-on { color: var(--text); }
+.demo-key.is-on::before { background: var(--ok); }
+.demo-wire.is-dashed { stroke-dasharray: 6 6; }
+.demo-wire-label { fill: var(--text-muted); font-size: 12px; font-family: ui-monospace, Consolas, monospace; }

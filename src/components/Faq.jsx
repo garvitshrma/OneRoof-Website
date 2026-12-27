@@ -2,12 +2,13 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 
 const QUESTIONS = [
-  { q: 'What is oneroof?', a: 'A desktop app with an infinite canvas. Each service you use, like your code folder, GitHub and Vercel, is a block. Connect the blocks and oneroof does the real work: creating repos, pushing code and deploying.' },
+  { q: 'What is oneroof?', a: 'A desktop app with an infinite canvas. Each part of your app, like your code folder, GitHub, Vercel, Render and your keys, is a block. Connect the blocks and oneroof does the real work: creating repos, pushing code, deploying your site and your backend, and keeping your keys in sync.' },
   { q: 'Do I need to know git or the terminal?', a: 'No. oneroof sets up git, writes a safe .gitignore and pushes for you. You never type a command.' },
-  { q: 'Where do my passwords and keys go?', a: "You sign in on GitHub's and Vercel's own pages. oneroof keeps the resulting tokens encrypted on your computer and never sends them anywhere else." },
+  { q: 'Where do my passwords and keys go?', a: "You sign in on GitHub's and Vercel's own pages, and paste your Render and AI keys into oneroof. Everything is stored encrypted on your computer and only ever sent to the service it belongs to." },
+  { q: 'Will the AI change things without asking?', a: 'Only if you let it. By default it shows its plan as see-through blocks and waits for your approval. You choose how much it can do on its own: Plan only, Ask first, Auto canvas or Full auto. Deleting keys or making a repo public always asks.' },
   { q: 'Does it work with code an AI wrote?', a: "That's exactly who it's for. oneroof doesn't care which tool made your project. If it's a folder, it can go live." },
-  { q: 'What does it cost?', a: 'Nothing during early access. You use your own free GitHub and Vercel accounts.' },
-  { q: "What's coming next?", a: 'Environment variables, Supabase, Google sign-in, more blocks, and an AI assistant that wires the canvas for you.' }
+  { q: 'What does it cost?', a: "Nothing during early access. You use your own free GitHub, Vercel and Render accounts, and the AI runs on your own key. Groq, for example, has a free tier." },
+  { q: "What's coming next?", a: 'Supabase, Google sign-in, custom domains, deploy history with rollback, and versions for macOS and Linux.' }
 ]
 
 export default function Faq() {
