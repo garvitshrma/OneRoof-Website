@@ -18,7 +18,7 @@ export default function Cta() {
           oneroof isn't code-signed yet, so Windows may show a warning. Click <b>More info</b>, then{' '}
           <b>Run anyway</b>.
         </p>
-        <a className="btn btn-black btn-lg" href={DOWNLOAD_URL}>
+        <a className="btn btn-primary btn-lg" href={DOWNLOAD_URL}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z" />
           </svg>

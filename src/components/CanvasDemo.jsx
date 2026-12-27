@@ -117,10 +117,14 @@ export default function CanvasDemo({ step }) {
     <div className="demo-wrap" ref={wrapRef} style={{ height: STAGE_H * scale + 38 }}>
       <div className="demo-app" style={{ width: STAGE_W, transform: `scale(${scale})` }}>
         <div className="demo-bar">
-          <i />
-          <i />
-          <i />
-          <b>oneroof</b>
+          <span className="logo-tile logo-tile--xs" aria-hidden="true" />
+          <b>my-app</b>
+          <span className="demo-saved">Saved</span>
+          <span className="demo-win" aria-hidden="true">
+            <i>–</i>
+            <i>□</i>
+            <i>×</i>
+          </span>
         </div>
         <div className="demo-stage" style={{ height: STAGE_H }}>
           <svg className="demo-wires" width={STAGE_W} height={STAGE_H}>

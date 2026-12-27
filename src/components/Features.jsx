@@ -29,8 +29,8 @@ export default function Features() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.5, delay: (k % 3) * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <div className="why-icon">
-              <Icon size={46} />
+            <div className={`why-icon tile-${k % 5}`}>
+              <Icon size={34} />
             </div>
             <h3>{title}</h3>
             <p>{text}</p>

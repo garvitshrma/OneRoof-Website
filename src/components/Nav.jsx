@@ -13,7 +13,14 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className="nav-pill" aria-label="Main">
-        <a className="nav-logo" href="#top">oneroof</a>
+        <a className="nav-logo" href="#top">
+          <span className="logo-tile logo-tile--sm" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20">
+              <path d="M2.5 11 10 4.5l7.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          oneroof
+        </a>
         <a href="#how">How it works</a>
         <a href="#why">Why</a>
         <a href="#faq">Questions</a>
