@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DOWNLOAD_URL } from '../links.js'
+import Mark from './Mark.jsx'
 
 // On the docs and changelog pages, section links point back to the home page
 export default function Nav({ home = true }) {
@@ -38,11 +39,7 @@ export default function Nav({ home = true }) {
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className="nav-pill" aria-label="Main">
         <a className="nav-logo" href={home ? '#top' : '/'}>
-          <span className="logo-tile logo-tile--sm" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 20 20">
-              <path d="M2.5 11 10 4.5l7.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
+          <Mark size={28} />
           oneroof
         </a>
         {links.map((l) => (

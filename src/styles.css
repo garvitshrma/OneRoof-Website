@@ -637,3 +637,6 @@ a:focus-visible, button:focus-visible { outline-color: var(--blue); }
   .nav-menu { display: block; margin-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-menu-list { animation: none; } }
+
+/* oneroof's mark (components/Mark.jsx): a little lift so it sits nicely on dark */
+.mark { display: block; flex: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }

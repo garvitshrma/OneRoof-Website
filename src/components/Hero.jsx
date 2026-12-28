@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
 import Rooftops from './Rooftops.jsx'
 import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
+import Mark from './Mark.jsx'
 
 export default function Hero() {
   const ref = useRef(null)
@@ -29,12 +30,7 @@ export default function Hero() {
           animate={reduce ? undefined : { y: [0, -5, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <span className="logo-tile" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 20 20">
-              <path d="M2.5 10.5 10 4l7.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M5.5 9.5v6h9v-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
-            </svg>
-          </span>
+          <Mark size={64} />
         </motion.div>
         <a className="hero-new" href={RELEASES_URL}>
           New in 1.2: one-click setup, a quick tab on any screen, and rollback

@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import usePhone from './usePhone.js'
+import Mark from './Mark.jsx'
 
 // A miniature of the real oneroof app. `step` comes from the scroll position:
 // 0 folder, 1 GitHub, 2 Vercel, 3 Render backend, 4 keys, 5 wire site to backend
@@ -147,7 +148,7 @@ export default function CanvasDemo({ step }) {
         }}
       >
         <div className="demo-bar">
-          <span className="logo-tile logo-tile--xs" aria-hidden="true" />
+          <Mark size={18} />
           <b>my-app</b>
           <span className="demo-saved">Saved</span>
           <span className="demo-win" aria-hidden="true">
