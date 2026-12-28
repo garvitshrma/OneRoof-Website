@@ -354,7 +354,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #5b8cff; outline-offs
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .nav-pill a:not(.nav-logo):not(.nav-cta) { display: none; }
+  .nav-pill .nav-link { display: none; }
   .hero-card { padding: 30px 22px 26px; border-radius: 24px; }
   .why-grid { grid-template-columns: 1fr; }
   .faq-q { font-size: 17px; }
@@ -598,3 +598,42 @@ a:focus-visible, button:focus-visible { outline-color: var(--blue); }
 .footer-mark { -webkit-text-stroke: 1.5px #34343a; }
 .footer-cols a:hover { color: var(--ink); }
 .footer-bottom { border-top: 1px solid var(--line); }
+
+/* ───────── Phones: how it works as a normal section, readable demo ───────── */
+@media (max-width: 640px) {
+  .how--phone .how-sticky { position: static; height: auto; padding: 60px 0 30px; align-content: start; }
+  .how--phone .how-steps li:not(.is-active) { display: flex; }
+  .how--phone .how-steps li { cursor: pointer; padding: 8px 0; -webkit-tap-highlight-color: transparent; }
+  .how--phone .how-steps h3 { font-size: 18px; }
+  .demo-wrap--pan { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; }
+  .demo-wrap--pan::-webkit-scrollbar { display: none; }
+  .hero { min-height: auto; padding: 96px 16px 80px; }
+  .meet { padding-top: 64px; }
+  .meet-title { font-size: clamp(40px, 11vw, 56px); }
+  .meet-body p { font-size: 17px; }
+}
+
+/* ───────── Phone menu: the nav's links behind a button ───────── */
+.nav-menu { display: none; position: relative; }
+.nav-menu-btn {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card-hi, #1c1c1f); color: var(--ink); border: 1px solid var(--hair-strong, #34343a); cursor: pointer;
+}
+.nav-menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.nav-menu-list {
+  position: absolute; top: calc(100% + 12px); right: 0; min-width: 200px;
+  display: grid; padding: 8px; border-radius: 20px;
+  background: rgba(20, 20, 22, 0.96); border: 1px solid var(--hair-strong, #34343a);
+  backdrop-filter: blur(14px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.8);
+  animation: nav-menu-in 0.18s ease-out;
+}
+.nav-menu-list a {
+  padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 16px;
+  color: var(--ink) !important;
+}
+.nav-menu-list a:hover, .nav-menu-list a:focus-visible { background: var(--card-hi, #1c1c1f); }
+@keyframes nav-menu-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 640px) {
+  .nav-menu { display: block; margin-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-menu-list { animation: none; } }

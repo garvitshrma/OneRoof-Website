@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import usePhone from './usePhone.js'
 
 // A miniature of the real oneroof app. `step` comes from the scroll position:
 // 0 folder, 1 GitHub, 2 Vercel, 3 Render backend, 4 keys, 5 wire site to backend
@@ -84,18 +85,35 @@ function Wire({ d, show, live, dashed }) {
 
 const KEYS = ['HELLO_MESSAGE', 'DATABASE_URL', 'STRIPE_KEY']
 
+// The block each step is about: on phones the canvas slides to it
+const FOCUS = ['code', 'github', 'vercel', 'render', 'secrets', 'vercel']
+const PHONE_MIN_SCALE = 0.62 // below this the labels get too small to read
+
 export default function CanvasDemo({ step }) {
   const wrapRef = useRef(null)
   const [scale, setScale] = useState(1)
+  const phone = usePhone()
 
-  // Scale the fixed-size stage to fit whatever width it's given (phones too)
+  // Scale the fixed-size stage to fit its width. Phones keep it readable
+  // instead: a bit bigger than fits, and it slides sideways to the step
   useLayoutEffect(() => {
     const el = wrapRef.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / STAGE_W)))
+    const ro = new ResizeObserver(([e]) => {
+      const fit = Math.min(1, e.contentRect.width / STAGE_W)
+      setScale(phone ? Math.max(PHONE_MIN_SCALE, fit) : fit)
+    })
     ro.observe(el)
     return () => ro.disconnect()
-  }, [])
+  }, [phone])
+
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!phone || !el) return
+    const n = NODES[FOCUS[step] ?? 'code']
+    const left = (n.x + NODE_W / 2) * scale - el.clientWidth / 2
+    el.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
+  }, [phone, step, scale])
 
   const pushLine = useSequence(step === 1, ['Creating the repo…', 'Saving 24 files…', 'Uploading…', 'done'])
   const deployLine = useSequence(step === 2, ['Waiting in line…', 'Building your site…', 'Going live…', 'done'], 900)
@@ -114,8 +132,20 @@ export default function CanvasDemo({ step }) {
   const wired = step === 5 && wireLine === 'done'
 
   return (
-    <div className="demo-wrap" ref={wrapRef} style={{ height: STAGE_H * scale + 38 }}>
-      <div className="demo-app" style={{ width: STAGE_W, transform: `scale(${scale})` }}>
+    <div
+      className={`demo-wrap${phone ? ' demo-wrap--pan' : ''}`}
+      ref={wrapRef}
+      style={{ height: STAGE_H * scale + 38 }}
+    >
+      <div
+        className="demo-app"
+        style={{
+          width: STAGE_W,
+          transform: `scale(${scale})`,
+          // take up only the scaled size, so the phone version can slide
+          marginRight: STAGE_W * scale - STAGE_W
+        }}
+      >
         <div className="demo-bar">
           <span className="logo-tile logo-tile--xs" aria-hidden="true" />
           <b>my-app</b>
