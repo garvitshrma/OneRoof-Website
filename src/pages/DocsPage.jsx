@@ -231,7 +231,6 @@ const SECTIONS = [
   {
     id: 'preview',
     title: 'Live preview',
-    upcoming: '1.3',
     body: (
       <>
         <p>
@@ -261,11 +260,10 @@ const SECTIONS = [
   {
     id: 'editors',
     title: 'AI editors',
-    upcoming: '1.3',
     body: (
       <>
         <p>
-          From oneroof 1.3, Claude, Cursor and Claude Code can use oneroof for you. Ask &ldquo;put
+          Claude, Cursor and Claude Code can use oneroof for you. Ask &ldquo;put
           this project online with oneroof&rdquo; and the editor does it through oneroof, with your
           accounts.
         </p>

@@ -33,7 +33,7 @@ export default function Hero() {
           <Mark size={64} />
         </motion.div>
         <a className="hero-new" href={RELEASES_URL}>
-          New in 1.2: one-click setup, a quick tab on any screen, and rollback
+          New in 1.3: live preview, and use oneroof from Claude or Cursor
         </a>
         <h1>
           Everything after the code, under one roof.

@@ -5,8 +5,7 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 const RELEASES = [
   {
     version: '1.3',
-    when: 'Coming soon',
-    upcoming: true,
+    when: 'December 2026',
     headline: 'See your site live, and use oneroof from your AI',
     groups: [
       {
@@ -149,7 +148,7 @@ export default function ChangelogPage() {
                     </ul>
                   </div>
                 ))}
-                {!r.upcoming && r.version === '1.2.1' && (
+                {!r.upcoming && r.version === '1.3' && (
                   <a className="btn btn-primary log-download" href={DOWNLOAD_URL}>
                     Download the latest
                   </a>
