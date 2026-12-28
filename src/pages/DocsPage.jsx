@@ -229,6 +229,36 @@ const SECTIONS = [
     )
   },
   {
+    id: 'preview',
+    title: 'Live preview',
+    upcoming: '1.3',
+    body: (
+      <>
+        <p>
+          See your site before it goes online. In the quick tab, press the green play button on a
+          project. oneroof runs it on your computer and shows it right there, and the page updates
+          as its files change, whoever changes them: you, Claude or your editor.
+        </p>
+        <ul className="doc-list">
+          <li><b>Computer view</b> first, shaped like a laptop screen. <b>Phone view</b> is one click away; it scrolls with a swipe, like a real phone.</li>
+          <li><b>Keep open</b> keeps the preview on screen while you work in another app.</li>
+          <li>Closing the quick tab leaves the project running, so the preview is instant next time. <b>Stop</b> shuts it down.</li>
+        </ul>
+        <p>
+          Websites with a <code>dev</code> script (Vite, Next.js and most others) run that script;
+          plain HTML folders get a small built-in server. If the project needs Node.js and your
+          computer doesn&apos;t have it, oneroof offers to install its own copy: the official one
+          from nodejs.org, checked, with no admin prompt.
+        </p>
+        <Note>
+          The preview only listens on your own computer, and the page runs locked away from
+          oneroof and your files. Desktop and phone apps run in their own window, so they
+          don&apos;t get a preview.
+        </Note>
+      </>
+    )
+  },
+  {
     id: 'editors',
     title: 'AI editors',
     upcoming: '1.3',
