@@ -229,6 +229,48 @@ const SECTIONS = [
     )
   },
   {
+    id: 'editors',
+    title: 'AI editors',
+    upcoming: '1.3',
+    body: (
+      <>
+        <p>
+          From oneroof 1.3, Claude, Cursor and Claude Code can use oneroof for you. Ask &ldquo;put
+          this project online with oneroof&rdquo; and the editor does it through oneroof, with your
+          accounts.
+        </p>
+        <ol className="doc-steps">
+          <li>
+            <strong>Turn it on.</strong> In oneroof, open <b>Settings</b> and switch on{' '}
+            <b>Let AI editors use oneroof</b>. It&apos;s off until you do.
+          </li>
+          <li>
+            <strong>Add your editor.</strong> Pick Claude, Cursor or Claude Code and press{' '}
+            <b>Add</b>. oneroof sets itself up there. Restart Claude or Cursor afterwards; in Claude
+            Code, start a new chat.
+          </li>
+          <li>
+            <strong>Ask.</strong> Try &ldquo;list my oneroof projects&rdquo; first. It only reads,
+            so nothing changes.
+          </li>
+        </ol>
+        <p>What an editor can do:</p>
+        <ul className="doc-list">
+          <li><b>List projects</b> and <b>check one</b>, with its latest build and any error.</li>
+          <li><b>Put a project online</b>, or update it, with a note about what changed.</li>
+          <li><b>Add a new folder</b> and put it online.</li>
+          <li><b>Roll back</b> the website or backend.</li>
+          <li><b>Add or change a key</b>, without the value ever being shown.</li>
+        </ul>
+        <Note>
+          Anything that changes something online pops up in oneroof with <b>Allow</b> and{' '}
+          <b>Deny</b>, and Deny is the default. oneroof only listens on your own computer, needs a
+          secret key, and refuses anything sent from a web page.
+        </Note>
+      </>
+    )
+  },
+  {
     id: 'undo',
     title: 'Undo and rollback',
     body: (
@@ -340,13 +382,17 @@ export default function DocsPage() {
             {SECTIONS.map((s) => (
               <a key={s.id} href={`#${s.id}`} className={current === s.id ? 'is-on' : ''} aria-current={current === s.id ? 'true' : undefined}>
                 {s.title}
+                {s.upcoming && <span className="doc-soon">{s.upcoming}</span>}
               </a>
             ))}
           </nav>
           <article className="doc-body">
             {SECTIONS.map((s) => (
               <section key={s.id} id={s.id} className="doc-section">
-                <h2>{s.title}</h2>
+                <h2>
+                  {s.title}
+                  {s.upcoming && <span className="doc-soon">Coming in {s.upcoming}</span>}
+                </h2>
                 {s.body}
               </section>
             ))}

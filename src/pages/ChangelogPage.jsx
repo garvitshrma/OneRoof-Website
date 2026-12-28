@@ -4,6 +4,34 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 
 const RELEASES = [
   {
+    version: '1.3',
+    when: 'Coming soon',
+    upcoming: true,
+    headline: 'Use oneroof from Claude, Cursor and Claude Code',
+    groups: [
+      {
+        title: 'New',
+        items: [
+          'AI editors can use oneroof: ask Claude, Cursor or Claude Code to list your projects, check their status, put a project online, roll back or add a key.',
+          'One-click setup for each editor in Settings. oneroof finds Claude Code even when it came with the VS Code extension, and adds itself to Claude and Cursor while keeping your other servers.',
+          'Anything an editor wants to change online asks you first, with Allow and Deny. Key values are never shown to the editor.',
+          'When a step fails, editors are told what went wrong and what to do next, like signing in again or checking the build log.',
+          'A Quit button in the quick tab.'
+        ]
+      },
+      {
+        title: 'Improved',
+        items: [
+          'Signing in to GitHub and Vercel opens in your own browser, where you’re usually signed in already, so it’s one click. oneroof comes back to the front when you’re done.',
+          'Render: create a key in your browser and just copy it. oneroof picks it up, checks it, stores it encrypted and clears it from your clipboard.',
+          'oneroof no longer looks signed out when the internet blinks. It only asks you to sign in again when a service really refuses.',
+          'Clearer GitHub errors, so a busy GitHub isn’t mistaken for a sign-in problem.',
+          'The oneroof logo on sign-in windows, instead of Electron’s.'
+        ]
+      }
+    ]
+  },
+  {
     version: '1.2.1',
     when: 'December 2026',
     headline: 'A quick fix',
