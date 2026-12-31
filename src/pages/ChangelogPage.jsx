@@ -4,6 +4,59 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 
 const RELEASES = [
   {
+    version: '1.4',
+    when: 'December 2026',
+    headline: 'Point at your site, run any project, and give Claude eyes',
+    groups: [
+      {
+        title: 'New',
+        items: [
+          'Point and change: draw a rough circle around anything on your site and say what should change. oneroof finds the code and changes it, with Undo.',
+          'Hold Ctrl+Alt to draw and speak at the same time, instead of typing.',
+          'For Vite and React projects, oneroof knows the exact file and line of what you circled.',
+          'Your own Claude Code in a panel inside oneroof, signed in with your Claude account, in oneroof’s colours with starter buttons and a message box of its own.',
+          'Each project has its own Claude, and its conversation is still there when you come back.',
+          'oneroof gives Claude eyes: Claude Code can look at your running site and at what you circled, and check its own changes.',
+          'Run any project: websites in their own folder, Django, Flask, FastAPI and Node backends next to the website, and desktop apps (Electron, Tauri) in their own window.',
+          'Problems explained in plain words, with a Fix button: missing packages, typing mistakes (fixed by Claude), missing keys, and failed Vercel deploys.',
+          'See what changed: a Changes panel (Ctrl+Shift+G) lists every file changed since your last save, with the changes highlighted. Edit, ask Claude, undo or save to GitHub from there.',
+          'Commit notes written for you, in plain words, when you leave the note empty.',
+          'oneroof updates itself from now on.'
+        ]
+      },
+      {
+        title: 'Improved',
+        items: [
+          'Nothing is saved to GitHub or put online until you press the button yourself.',
+          'Projects with a website and a backend in separate folders go to Vercel and Render the right way.',
+          'Connect Vercel in one click, without installing anything.',
+          'A new Settings window with search, sections and account logos (Ctrl+,).',
+          'Send feedback from inside oneroof.',
+          'A Back button in the preview, and a cleaner top bar.',
+          'Point and change keeps you on your site: a small bubble by your cursor shows Claude or oneroof working, and tells you when it’s done.',
+          'Claude makes exactly the change you asked for, and asks first when it isn’t sure.',
+          'Pick Claude’s model and effort, and see your plan’s usage, right by the Claude message box.',
+          'Sign in to GitHub, Vercel, Render and Claude Code from Settings → Accounts.',
+          'Projects and sign-ins open instantly instead of loading every time.',
+          'A tidier Projects list with an icon for each kind of project, and a ⋯ menu for rename and delete.',
+          'Quit oneroof from Settings or with Ctrl+Q, and close desktop apps from the preview.'
+        ]
+      },
+      {
+        title: 'Fixed',
+        items: [
+          'Saving to GitHub on Windows could make every line of every file look changed. oneroof now handles line endings like Git for Windows.',
+          '.env files are never saved to GitHub, and one that’s already there is taken out of the repo.',
+          'A .gitignore saved as UTF-16 by PowerShell now works.',
+          'Keys that already existed on Vercel couldn’t be updated.',
+          'Space didn’t type in the code editor.',
+          'Point and change with Claude did nothing for websites in a subfolder.',
+          'The GitHub block kept saying “sign in” after you had signed in, and now explains why you were signed out.'
+        ]
+      }
+    ]
+  },
+  {
     version: '1.3',
     when: 'December 2026',
     headline: 'See your site live, and use oneroof from your AI',
@@ -148,7 +201,7 @@ export default function ChangelogPage() {
                     </ul>
                   </div>
                 ))}
-                {!r.upcoming && r.version === '1.3' && (
+                {!r.upcoming && r.version === RELEASES.find((x) => !x.upcoming).version && (
                   <a className="btn btn-primary log-download" href={DOWNLOAD_URL}>
                     Download the latest
                   </a>

@@ -36,13 +36,15 @@ const SECTIONS = [
             <code>backend/</code> or the keys in your <code>.env</code>.
           </li>
           <li>
-            <strong>Press Put it online.</strong> oneroof lays out the blocks for your project and
-            works through every step while you watch. At the end you get your website&apos;s address.
+            <strong>Press Put it online.</strong> Setting up only lays out the blocks; nothing is
+            saved or uploaded until you press this. oneroof then works through every step while you
+            watch, and gives you your website&apos;s address at the end.
           </li>
         </ol>
         <Note>
           Desktop and mobile apps (Electron, Tauri, Flutter, React Native) don&apos;t run on a web
-          host. oneroof recognises them and only keeps them safe on GitHub.
+          host. oneroof recognises them, keeps them safe on GitHub, and can run Electron and Tauri
+          apps on your computer.
         </Note>
       </>
     )
@@ -85,7 +87,7 @@ const SECTIONS = [
             <dd>
               Keeps a safe copy of your code. oneroof creates the repo (private by default), writes a{' '}
               <code>.gitignore</code> so <code>.env</code> and <code>node_modules</code> never get
-              uploaded, and saves your changes. You can add a note about what changed.
+              uploaded, and saves your changes. Leave the note empty and oneroof writes one for you, in plain words.
             </dd>
           </div>
           <div>
@@ -111,7 +113,7 @@ const SECTIONS = [
           </div>
         </dl>
         <p>
-          Right-click the canvas, or press <b>Add block</b>, to add one yourself. Drag from a
+          Right-click the canvas, or press <b>+</b> in the top bar, to add one yourself. Drag from a
           block&apos;s right dot to another block to connect them.
         </p>
       </>
@@ -136,6 +138,33 @@ const SECTIONS = [
           once a project is online the button says <b>Save and update</b>, and pressing it after a
           change usually just saves your code; Vercel and Render rebuild by themselves. If a step
           fails, the checklist says why, and <b>Try again</b> carries on from that step.
+        </p>
+      </>
+    )
+  },
+  {
+    id: 'changes',
+    title: 'See what changed',
+    body: (
+      <>
+        <p>
+          Press the <b>Changes</b> icon at the top, or <K>Ctrl</K>+<K>Shift</K>+<K>G</K>. It lists
+          every file that changed since your last save to GitHub: new, changed or deleted, with the
+          lines added and removed. It keeps up as you, Claude or your editor change files.
+        </p>
+        <ul className="doc-list">
+          <li>Click a file to see its changes highlighted. <b>Whole file</b> shows all of it.</li>
+          <li><b>Edit</b> changes it right there; <K>Ctrl</K>+<K>S</K> saves.</li>
+          <li><b>Ask Claude</b> sends a question about the file to the Claude panel.</li>
+          <li><b>Open in my editor</b> opens it in VS Code or Cursor, if you have one.</li>
+          <li>
+            <b>Undo changes</b> puts the file back how it was at your last save. The version you
+            had goes to the Recycle Bin, so you can get it back.
+          </li>
+        </ul>
+        <p>
+          When you&apos;re happy, write a note (or leave it empty) and press <b>Save to GitHub</b>.
+          Files with keys, like <code>.env</code>, are listed but never shown.
         </p>
       </>
     )
@@ -214,7 +243,7 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          Press <b>AI</b> in the top bar and say what you want, like &ldquo;put this online with a
+          Press the chat icon in the top bar and say what you want, like &ldquo;put this online with a
           backend&rdquo;. The AI draws its plan on the canvas as see-through blocks before anything
           happens. It uses your own key from an OpenAI-compatible provider; Groq has a free tier.
         </p>
@@ -251,9 +280,64 @@ const SECTIONS = [
         </p>
         <Note>
           The preview only listens on your own computer, and the page runs locked away from
-          oneroof and your files. Desktop and phone apps run in their own window, so they
-          don&apos;t get a preview.
+          oneroof and your files.
         </Note>
+      </>
+    )
+  },
+  {
+    id: 'point',
+    title: 'Point and change',
+    body: (
+      <>
+        <p>
+          Open the preview, press the pen and draw a rough circle around anything on your site. Then
+          say what should change. oneroof finds the code behind it and changes it, with <b>Undo</b>{' '}
+          if you don&apos;t like the result.
+        </p>
+        <ul className="doc-list">
+          <li>Hold <K>Ctrl</K>+<K>Alt</K> to draw and speak at the same time.</li>
+          <li>In Vite and React projects, oneroof knows the exact file and line of what you circled.</li>
+          <li>Pick who makes the change: <b>oneroof AI</b> for quick edits, <b>Claude</b> for bigger ones.</li>
+        </ul>
+      </>
+    )
+  },
+  {
+    id: 'claude',
+    title: 'Claude Code in oneroof',
+    body: (
+      <>
+        <p>
+          Press the <b>Claude</b> button at the top and your own Claude Code opens in a panel,
+          working in the project you have open, signed in with your own Claude account. If it
+          isn&apos;t installed, oneroof asks first, then installs it with Anthropic&apos;s installer.
+        </p>
+        <p>
+          Through oneroof, Claude can look at your running site on desktop or phone width, and see
+          what you circled. Each project keeps its own conversation.
+        </p>
+        <Note>
+          Claude Code is made by Anthropic. oneroof runs your own copy with your own account.
+        </Note>
+      </>
+    )
+  },
+  {
+    id: 'run',
+    title: 'Backends and desktop apps',
+    body: (
+      <>
+        <p>
+          The preview runs more than websites. Django, Flask, FastAPI and Node backends start next to
+          the website, and the website is told where the backend is. Python projects get their own
+          environment, so your computer&apos;s Python isn&apos;t touched.
+        </p>
+        <p>
+          Electron and Tauri apps open in their own window, with their output and errors shown in
+          oneroof. When something doesn&apos;t start, oneroof says why and offers a button that fixes
+          it where it can.
+        </p>
       </>
     )
   },
@@ -363,9 +447,13 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          oneroof has no server of its own. It runs on your computer and talks directly to GitHub,
-          Vercel, Render and your AI provider. Your tokens and keys are stored encrypted by Windows
-          on your computer and only ever sent to the service they belong to.
+          oneroof runs on your computer and does its work directly with GitHub, Vercel, Render and
+          your AI provider. Your tokens and keys are stored encrypted by Windows on your computer.
+        </p>
+        <p>
+          It has one small server, for two jobs. It checks who you are with GitHub and writes commit
+          notes from a summary of what changed, and it finishes the Vercel sign-in. It never keeps
+          your tokens and never stores or logs your code.
         </p>
         <p>
           The AI never sees your key values. It can only use oneroof&apos;s own actions, and anything

@@ -640,3 +640,21 @@ a:focus-visible, button:focus-visible { outline-color: var(--blue); }
 
 /* oneroof's mark (components/Mark.jsx): a little lift so it sits nicely on dark */
 .mark { display: block; flex: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+
+/* ───────── See it work: oneroof's real screens ───────── */
+.show { width: min(1180px, 100% - 48px); margin: 0 auto; padding: 150px 0 0; }
+.show h2 { max-width: 16em; }
+.show-rows { margin-top: 80px; display: grid; gap: 110px; }
+.show-row { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr); gap: 56px; align-items: center; }
+.show-row.is-flipped { grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.72fr); }
+.show-row.is-flipped .show-text { order: 2; }
+.show-row.is-narrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.show-row.is-narrow .show-demo { max-width: 520px; justify-self: center; width: 100%; }
+.show-text h3 { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 14px; text-wrap: balance; }
+.show-text p { margin: 0; color: var(--muted); font-size: 17px; max-width: 34em; }
+.show-demo { min-width: 0; }
+@media (max-width: 900px) {
+  .show-rows { gap: 72px; margin-top: 50px; }
+  .show-row, .show-row.is-narrow, .show-row.is-flipped { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .show-row.is-flipped .show-text { order: 0; }
+}

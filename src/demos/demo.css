@@ -1,0 +1,271 @@
+/* The product demos: oneroof's own screens (orui.css) on the website.
+   Fonts are oneroof's own (Nunito and Recursive Mono Casual, both OFL). */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/oneroof/nunito-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/oneroof/nunito-latin-ext-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Recursive Mono Casual';
+  src: url('/fonts/oneroof/RecursiveMonoCasual-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Recursive Mono Casual';
+  src: url('/fonts/oneroof/RecursiveMonoCasual-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ─── The stage: the real size, shrunk to fit ─── */
+.ui-stage { position: relative; width: 100%; }
+.ui-stage > .orui { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* Inside, oneroof's window as Chromium draws it: undo the website's own
+   defaults (box sizing, headings, body text) so only oneroof's styles apply */
+.orui {
+  font-family: var(--font);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: normal;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+  user-select: none;
+}
+.orui *, .orui *::before, .orui *::after { box-sizing: content-box; }
+.orui button, .orui select { box-sizing: border-box; } /* as Chromium's own defaults */
+.orui h1, .orui h2, .orui h3 {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: normal;
+  font-variation-settings: normal;
+  text-wrap: wrap;
+}
+.orui h2 { font-size: 1.5em; margin-block: 0.83em; font-weight: bold; }
+.orui button, .orui textarea, .orui input { font-family: inherit; }
+
+/* The panels are fixed to the window in the app; here they fill the stage */
+.orui .ui-panel { position: absolute; inset: 0; width: auto; animation: none; }
+.orui .ui-panel--right { left: auto; width: 440px; }
+.orui .ui-panel--right.is-wide { width: calc(100% - 26px); } /* the panel's padding and border sit outside its width */
+.orui .ui-quick { width: 820px; height: 560px; box-sizing: border-box; }
+
+/* The pointer acting out each demo */
+.ui-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -2px 0 0 -3px;
+  z-index: 50;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.ui-cursor path { transition: transform 0.1s; transform-origin: 3px 2px; }
+.ui-cursor.is-down path { transform: scale(0.86); }
+
+/* ─── Point and change: the drawing layer, as point-page.ts draws it ─── */
+.orui .pt { position: absolute; inset: 0; z-index: 20; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.orui .pt * { box-sizing: border-box; font-family: inherit; }
+.orui .pt .dim { position: absolute; inset: 0; background: rgba(10, 12, 20, 0.12); animation: pt-fade 0.18s ease-out; }
+.orui .pt-draw { position: absolute; inset: 0; transition: opacity 0.4s; overflow: visible; }
+.orui .pt-draw path {
+  stroke: #7aa5ff;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px rgba(122, 165, 255, 0.8));
+}
+.orui .pt .hint { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 14px; border-radius: 999px; background: #16171c; color: #ececee; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: pt-drop 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3); white-space: nowrap; }
+.orui .pt .hint kbd { font: inherit; font-size: 11px; color: #9a9aa1; border: 1px solid #34343a; border-radius: 6px; padding: 1px 6px; }
+.orui .pt .ask { position: absolute; width: 340px; padding: 10px; border-radius: 16px; background: #16171c; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); border: 1px solid #2c2d34; animation: pt-pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.orui .pt .ask p { margin: 0 4px 8px; color: #9a9aa1; font-size: 12px; }
+.orui .pt .row { display: flex; gap: 8px; }
+.orui .pt input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 11px; border: 1px solid #8fb4ff; box-shadow: 0 0 0 3px rgba(143, 180, 255, 0.18); background: #0f1014; color: #ececee; font-size: 14px; outline: none; }
+.orui .pt input::placeholder { color: #757575; }
+.orui .pt button { border: 0; border-radius: 11px; padding: 0 14px; background: #8fb4ff; color: #0d1222; font-weight: 800; font-size: 13px; }
+.orui .pt button:disabled { opacity: 0.4; }
+.orui .pt .toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; background: #16171c; color: #ececee; font-size: 13px; font-weight: 600; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4); animation: pt-rise 0.25s ease-out; white-space: nowrap; }
+.orui .pt .buddy { position: absolute; left: 0; top: 0; will-change: transform; transition: transform 0.14s ease-out; transition-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1); }
+.orui .pt .buddy > div { display: flex; align-items: center; gap: 9px; padding: 8px 13px 8px 11px; border-radius: 999px; background: #16171c; color: #ececee; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38); border: 1px solid #2c2d34; animation: pt-float 2.4s ease-in-out infinite, pt-fade 0.2s ease-out; }
+.orui .pt .dots { display: flex; gap: 3px; }
+.orui .pt .dots i { width: 5px; height: 5px; border-radius: 50%; background: #8fb4ff; animation: pt-bob 1s ease-in-out infinite; }
+.orui .pt .dots i:nth-child(2) { animation-delay: 0.15s; }
+.orui .pt .dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pt-bob { 50% { transform: translateY(-4px); opacity: 0.45; } }
+@keyframes pt-float { 50% { transform: translateY(-4px); } }
+@keyframes pt-fade { from { opacity: 0; } }
+@keyframes pt-drop { from { opacity: 0; transform: translate(-50%, -8px); } }
+@keyframes pt-pop { from { opacity: 0; transform: scale(0.94); } }
+@keyframes pt-rise { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+/* ─── The Claude panel's terminal (xterm in the app, same font and colours) ─── */
+.orui .term-text {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 4px;
+  bottom: 6px;
+  overflow: hidden;
+  font: 13px/17px 'Recursive Mono Casual', 'Cascadia Mono', Consolas, monospace;
+  color: #ececee;
+  white-space: pre;
+}
+.orui .term-row { min-height: 17px; }
+.orui .term-box { margin: 6px 10px 2px 0; padding: 0 8px; height: 17px; border: 1px solid #6b6b72; border-radius: 3px; }
+
+/* ─── The code view (Monaco in the app, same font, sizes and colours) ─── */
+.orui .mc { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #111113; font: 13px/20px 'Cascadia Mono', Consolas, 'Courier New', monospace; }
+.orui .mc-line { position: absolute; left: 0; right: 0; height: 20px; white-space: pre; }
+.orui .mc-line.is-current { background: #ffffff08; }
+.orui .mc-line.is-del { background: #ff8a801c; }
+.orui .mc-line.is-ins { background: #5fd38d1c; }
+.orui .mc-num { position: absolute; top: 0; text-align: right; color: #858585; }
+.orui .mc-num--o { left: 0; width: 39px; }
+.orui .mc-num--m { left: 39px; width: 38px; }
+.orui .mc-num--f { left: 0; width: 39px; }
+.orui .mc-num.is-on { color: #c6c6c6; }
+.orui .mc-sign { position: absolute; left: 77px; width: 12px; text-align: center; color: #d4d4d4; }
+.orui .mc-text { position: absolute; top: 0; color: #d4d4d4; }
+.orui .mc-guide { position: absolute; top: 0; bottom: 0; width: 1px; background: #404040; }
+.orui .is-del .mc-mark { background: #ff8a8033; }
+.orui .is-ins .mc-mark { background: #5fd38d33; }
+.orui .mc--file .mc-mark { background: #264f78; }
+.orui .mc-caret { position: absolute; top: 0; width: 2px; height: 20px; background: #aeafad; animation: mc-blink 1s steps(1) infinite; }
+@keyframes mc-blink { 50% { opacity: 0; } }
+
+/* ─── The example website inside the preview: Lantern, a cozy night game ─── */
+.orui .site {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  color: #f4efff;
+  font-family: 'Figtree', system-ui, sans-serif;
+  background: radial-gradient(120% 70% at 75% 110%, #ff9d5c55 0%, transparent 55%),
+    linear-gradient(180deg, #0b0d26 0%, #191a46 45%, #3b2557 78%, #6b3459 100%);
+}
+.orui .site-sky { position: absolute; inset: 0; pointer-events: none; }
+.orui .site-moon {
+  position: absolute;
+  right: 120px;
+  top: 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e2b0 60%, #d9c48c);
+  box-shadow: 0 0 60px 10px rgba(255, 236, 180, 0.25);
+}
+.orui .site-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 46% 22%, #fff, transparent), radial-gradient(1px 1px at 62% 12%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 88% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 8% 44%, #fff, transparent), radial-gradient(1.3px 1.3px at 38% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 94% 8%, #fff, transparent), radial-gradient(1px 1px at 55% 30%, #fff, transparent);
+  opacity: 0.8;
+}
+.orui .site-city { position: absolute; right: 20px; bottom: 0; width: 400px; height: 180px; }
+.orui .site-tower {
+  position: absolute;
+  bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background-color: #120f2c;
+  background-image: repeating-linear-gradient(0deg, transparent 0 9px, rgba(18, 15, 44, 1) 9px 14px),
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(255, 196, 110, 0.85) 4px 8px, transparent 8px 12px);
+  background-blend-mode: normal;
+  background-size: 100% 100%, 100% 100%;
+  background-clip: content-box;
+  padding: 8px 4px 0;
+  box-sizing: border-box;
+}
+.orui .site-tower.t1 { background-image: repeating-linear-gradient(0deg, transparent 0 9px, #120f2c 9px 16px), repeating-linear-gradient(90deg, #120f2c 0 5px, rgba(255, 196, 110, 0.18) 5px 9px); }
+.orui .site-tower.t2 { background-image: repeating-linear-gradient(0deg, transparent 0 8px, #17123a 8px 15px), repeating-linear-gradient(90deg, #17123a 0 4px, rgba(255, 210, 140, 0.65) 4px 7px, #17123a 7px 11px); background-color: #17123a; }
+.orui .site-tower.t3 { background-image: none; background-color: #0e0c24; }
+.orui .site-lantern {
+  position: absolute;
+  width: 12px;
+  height: 16px;
+  border-radius: 40% 40% 45% 45%;
+  background: radial-gradient(circle at 50% 60%, #fff3c4, #ffb547 55%, #e0782f);
+  box-shadow: 0 0 18px 6px rgba(255, 170, 70, 0.45);
+  animation: site-rise 6s ease-in-out infinite;
+}
+.orui .site-lantern.l1 { right: 330px; bottom: 210px; }
+.orui .site-lantern.l2 { right: 250px; bottom: 250px; transform: scale(0.75); animation-delay: -2s; }
+.orui .site-lantern.l3 { right: 178px; bottom: 196px; transform: scale(0.6); animation-delay: -4s; }
+@keyframes site-rise { 50% { translate: 0 -10px; } }
+.orui .site-nav { position: relative; display: flex; align-items: center; gap: 24px; padding: 22px 40px; font-size: 14px; color: #c9c3e6; }
+.orui .site-nav b { margin-right: auto; display: flex; align-items: center; gap: 9px; font: 700 19px/1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; color: #fff; }
+.orui .site-dot { width: 10px; height: 10px; border-radius: 50%; background: #ffb547; box-shadow: 0 0 12px 3px rgba(255, 181, 71, 0.6); }
+.orui .site-hero { position: relative; padding: 46px 40px 0; }
+.orui .site h1 {
+  margin: 0 0 14px;
+  max-width: 380px;
+  font: 700 50px/0.98 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.orui .site p { margin: 0 0 28px; font-size: 17px; line-height: 1.5; color: #c9c3e6; }
+.orui .site-btn {
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: 600 15px/18px 'Figtree', system-ui, sans-serif;
+  transition: padding 0.4s ease, background 0.4s ease, color 0.4s ease, font-size 0.4s ease, box-shadow 0.4s ease;
+}
+.orui .site-btn.is-cta {
+  padding: 16px 32px;
+  border-color: transparent;
+  background: #ffb547;
+  color: #2a1608;
+  font-size: 18px;
+  box-shadow: 0 0 0 6px rgba(255, 181, 71, 0.18), 0 0 40px 6px rgba(255, 170, 70, 0.55);
+}
+/* The phone layout */
+.orui .site.is-phone .site-nav { padding: 18px 20px; }
+.orui .site-menu { width: 20px; height: 2px; background: #fff; box-shadow: 0 6px 0 #fff, 0 -6px 0 #fff; }
+.orui .site.is-phone .site-hero { padding: 40px 20px 0; }
+.orui .site.is-phone h1 { font-size: 42px; }
+.orui .site.is-phone .site-moon { right: 36px; top: 96px; width: 48px; height: 48px; }
+.orui .site.is-phone .site-city { right: -40px; transform: scale(0.85); transform-origin: right bottom; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-cursor { display: none; }
+}
+
+/* In the app the page is its own view, laid over this area; here the example
+   page and the drawing layer sit inside it */
+.orui .qpv-area { position: relative; }
+
+/* ─── The quick tab and its preview, at the top of a desktop ─── */
+.orui .qd-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #24331c url('/demos/desktop.jpg') center / cover no-repeat;
+}
+.orui .qd-pill { position: absolute; z-index: 3; }
+.orui .pill-bar.is-hover { width: 88px; height: 7px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.4); }
+.orui .qd-screen .catch-fog { z-index: 4; }
+.orui .qd-wrap { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 0; }
+.orui .qd-wrap > .quick { box-sizing: border-box; overflow: hidden; transition: width 0.32s cubic-bezier(0.2, 0.9, 0.25, 1), height 0.32s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.orui .qd-in { animation: qd-drop 0.22s cubic-bezier(0.2, 0.9, 0.25, 1.12); }
+.orui .qd-out { opacity: 0; transition: opacity 0.18s; }
+@keyframes qd-drop { from { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+.orui .qd-morph { animation: none; }

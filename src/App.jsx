@@ -2,6 +2,7 @@ import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Meet from './components/Meet.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
+import Showcase from './components/Showcase.jsx'
 import Features from './components/Features.jsx'
 import Marquee from './components/Marquee.jsx'
 import Faq from './components/Faq.jsx'
@@ -16,6 +17,7 @@ export default function App() {
         <Hero />
         <Meet />
         <HowItWorks />
+        <Showcase />
         <Features />
         <Marquee />
         <Faq />
