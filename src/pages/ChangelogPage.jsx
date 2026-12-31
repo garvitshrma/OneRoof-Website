@@ -5,7 +5,7 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 const RELEASES = [
   {
     version: '1.4',
-    when: 'December 2026',
+    when: '31 December 2026',
     headline: 'Point at your site, run any project, and give Claude eyes',
     groups: [
       {
@@ -58,7 +58,7 @@ const RELEASES = [
   },
   {
     version: '1.3',
-    when: 'December 2026',
+    when: '28 December 2026',
     headline: 'See your site live, and use oneroof from your AI',
     groups: [
       {
@@ -95,7 +95,7 @@ const RELEASES = [
   },
   {
     version: '1.2.1',
-    when: 'December 2026',
+    when: '28 December 2026',
     headline: 'A quick fix',
     groups: [
       {
@@ -106,7 +106,7 @@ const RELEASES = [
   },
   {
     version: '1.2',
-    when: 'December 2026',
+    when: '28 December 2026',
     headline: 'Calmer, quicker, and always one shortcut away',
     groups: [
       {
@@ -137,7 +137,7 @@ const RELEASES = [
   },
   {
     version: '1.1',
-    when: 'December 2026',
+    when: '27 December 2026',
     headline: 'Backends, keys and an AI that asks first',
     groups: [
       {
@@ -154,7 +154,7 @@ const RELEASES = [
   },
   {
     version: '1.0',
-    when: 'December 2026',
+    when: '26 December 2026',
     headline: 'The first version',
     groups: [
       {
