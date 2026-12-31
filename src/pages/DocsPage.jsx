@@ -7,6 +7,30 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 const K = ({ children }) => <kbd className="doc-kbd">{children}</kbd>
 const Note = ({ children }) => <p className="doc-note">{children}</p>
 
+// Screenshots of oneroof itself, at the top of the docs
+const SHOTS = [
+  {
+    src: '/docs/screens/canvas-claude.webp',
+    alt: 'A project on the oneroof canvas, with its code, GitHub and Vercel blocks joined by lines, and the Claude panel open beside it',
+    caption: 'A project on the canvas, with Claude working beside it'
+  },
+  {
+    src: '/docs/screens/changes-panel.webp',
+    alt: 'The Changes panel showing a changed file with its new lines highlighted in green',
+    caption: 'See what changed before you save'
+  },
+  {
+    src: '/docs/screens/quick-tab.webp',
+    alt: 'The quick tab dropped down from the top of the screen, listing four projects with their live status',
+    caption: 'The quick tab: every project, one hover away'
+  },
+  {
+    src: '/docs/screens/settings-accounts.webp',
+    alt: 'Settings, Accounts: GitHub, Vercel, Render and Claude Code all signed in',
+    caption: 'All your accounts in one place'
+  }
+]
+
 const SECTIONS = [
   {
     id: 'start',
@@ -493,6 +517,16 @@ export default function DocsPage() {
           <h1>oneroof docs</h1>
           <p>Everything you need to put a project online and keep it there. Most of it takes one button.</p>
         </header>
+        <section className="doc-shots" aria-label="What oneroof looks like">
+          {SHOTS.map((s, k) => (
+            <figure key={s.src} className={k === 0 ? 'is-main' : undefined}>
+              <a href={s.src} target="_blank" rel="noreferrer">
+                <img src={s.src} alt={s.alt} width="1920" height="1200" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </a>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
         <div className="doc-layout">
           <nav className="doc-toc" aria-label="On this page">
             {SECTIONS.map((s) => (

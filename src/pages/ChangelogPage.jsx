@@ -4,6 +4,20 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../links.js'
 
 const RELEASES = [
   {
+    version: '1.4.1',
+    when: '31 December 2026',
+    headline: 'Honest commit notes, and a quieter preview',
+    groups: [
+      {
+        title: 'Fixed',
+        items: [
+          'Commit notes say only what changed. A small change gets a one-line note, without extra points or things the change didn’t touch.',
+          'Opening a preview no longer opens a surprise tab in your browser when you switch projects.'
+        ]
+      }
+    ]
+  },
+  {
     version: '1.4',
     when: '31 December 2026',
     headline: 'Point at your site, run any project, and give Claude eyes',

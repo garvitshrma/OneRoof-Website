@@ -130,3 +130,17 @@
   vertical-align: middle;
 }
 .doc-toc .doc-soon { margin-left: 8px; padding: 0 7px; font-size: 11px; }
+
+/* Screenshots of oneroof at the top of the docs: one big, three below */
+.doc-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: -16px 0 72px; }
+.doc-shots figure { margin: 0; }
+.doc-shots figure.is-main { grid-column: 1 / -1; }
+.doc-shots a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0b0b0c; box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8); transition: border-color 0.2s, transform 0.25s var(--ease); }
+.doc-shots a:hover { border-color: #3a3a41; transform: translateY(-2px); }
+.doc-shots img { display: block; width: 100%; height: auto; }
+.doc-shots figcaption { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+.doc-shots figure.is-main figcaption { font-size: 15.5px; }
+@media (max-width: 760px) {
+  .doc-shots { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .doc-shots a { transition: none; } }
